@@ -1,0 +1,43 @@
+{
+  "name": "opencode-monitor",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "bin": {
+    "llm-monitor": "./dist/cli/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "^11.4.0",
+      "onFail": "download"
+    }
+  },
+  "type": "module",
+  "dependencies": {
+    "@opencode-ai/plugin": "^1.17.3",
+    "@opencode-ai/sdk": "^1.17.3",
+    "better-sqlite3": "^12.10.0",
+    "commander": "^15.0.0",
+    "date-fns": "^4.4.0",
+    "fastify": "^5.8.5",
+    "kysely": "^0.29.2",
+    "lodash.merge": "^4.6.2",
+    "lodash.union": "^4.6.0",
+    "shescape": "^2.1.12",
+    "solid-ink": "^0.0.6",
+    "typescript": "^6.0.3"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.13",
+    "@types/lodash.merge": "^4.6.9",
+    "@types/lodash.union": "^4.6.9"
+  }
+}
