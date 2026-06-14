@@ -119,12 +119,17 @@ export const createQuotaCollector = async (repo: Repo, opt: MonitorOptions) => {
             );
 
             const lastCapturedAt = lastFetched
-              .map((s) => s.captured_at)
+              .map((s) => new Date(s.captured_at))
               .sort((a, b) => b.getTime() - a.getTime())[0];
+
+            const cacheTtl =
+              opt.quota_collector?.cache_ttl ?? provider.config.cacheTTL;
 
             if (
               lastCapturedAt &&
-              Date.now() - lastCapturedAt.getTime() < provider.config.cacheTTL
+              (cacheTtl === -1 ||
+                Date.now() - lastCapturedAt.getTime() <
+                  provider.config.cacheTTL)
             ) {
               console.log("Using cached quota for", provider.config.id);
               return;
