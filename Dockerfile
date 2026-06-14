@@ -2,11 +2,11 @@ FROM node:22-alpine AS builder
 
 WORKDIR /app
 
-RUN npm install -g pnpm
+RUN apk add --no-cache python3 make g++ && npm install -g pnpm
 
 COPY package.json pnpm-lock.yaml ./
 
-RUN pnpm install --frozen-lockfile
+RUN pnpm config set ignore-scripts false && pnpm approve-builds better-sqlite3 msgpackr-extract && pnpm install --frozen-lockfile
 
 COPY . .
 
@@ -16,10 +16,10 @@ FROM node:22-alpine
 
 WORKDIR /app
 
-RUN npm install -g pnpm
+RUN apk add --no-cache python3 make g++ && npm install -g pnpm
 
 COPY package.json pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile --prod
+RUN pnpm config set ignore-scripts false && pnpm approve-builds better-sqlite3 msgpackr-extract && pnpm install --frozen-lockfile --prod
 
 COPY --from=builder /app/dist/core ./dist/core
 COPY --from=builder /app/dist/server ./dist/server
