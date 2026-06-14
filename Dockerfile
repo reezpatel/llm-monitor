@@ -6,7 +6,7 @@ RUN apk add --no-cache python3 make g++ && npm install -g pnpm
 
 COPY package.json pnpm-lock.yaml ./
 
-RUN pnpm install --frozen-lockfile
+RUN pnpm install --frozen-lockfile --dangerously-allow-all-builds
 
 COPY . .
 
@@ -19,7 +19,7 @@ WORKDIR /app
 RUN apk add --no-cache python3 make g++ && npm install -g pnpm
 
 COPY package.json pnpm-lock.yaml ./
-RUN pnpm install --frozen-lockfile --prod
+RUN pnpm install --frozen-lockfile --prod --dangerously-allow-all-builds
 
 COPY --from=builder /app/dist/core ./dist/core
 COPY --from=builder /app/dist/server ./dist/server
